@@ -79,14 +79,15 @@ sudo apt-get install -y git
 
 # Clone the bootstrap repo. Notes: 
 # - You need a public ipv4 address to clone from github. Currently (as of Mar 2026) ipv6 only is not supported.
-# - This will clone into /opt/ubuntu-bootstrap with owner bring root 
-sudo git clone https://github.com/vab2048/ubuntu-bootstrap.git /opt/ubuntu-bootstrap
+# - This will clone into /opt/vab2048/linux-bootstrap with root as the owner.
+sudo mkdir -p /opt/vab2048
+sudo git clone https://github.com/vab2048/ubuntu-bootstrap.git /opt/vab2048/linux-bootstrap
 
 # Change user:group ownership of cloned repo to $USER (on cloud this would be the 'ubuntu' user/group), so we don't
 # need to keep adding sudo 
-sudo chown -R $USER:$USER /opt/ubuntu-bootstrap
+sudo chown -R $USER:$USER /opt/vab2048/linux-bootstrap
 
-cd /opt/ubuntu-bootstrap
+cd /opt/vab2048/linux-bootstrap
 
 # (OPTIONAL) Move to desired branch/tag
 # git checkout feature/script-dev
