@@ -16,21 +16,21 @@ set -euo pipefail
 #
 # Where we expect this repo to be cloned to.
 # Module scripts run in child Bash processes. Export REPO_ROOT so compatibility
-# wrappers can locate bin/utils/utils.sh and delegate through run_module_script.
+# wrappers can locate bin/utils/module-functions.sh and delegate through run_module_script.
 export REPO_ROOT=/opt/ubuntu-bootstrap
 REPO_BIN_DIR="$REPO_ROOT/bin"
 REPO_UTILS_DIR="$REPO_BIN_DIR/utils"
 PACKAGE_INSTALL_SCRIPT="$REPO_UTILS_DIR/package-install.sh"
 PACKAGE_CONFIGURE_SCRIPT="$REPO_UTILS_DIR/package-configure.sh"
-OS_RELEASE_SCRIPT="$REPO_UTILS_DIR/os-release.sh"
-UTILS_SCRIPT="$REPO_UTILS_DIR/utils.sh"
+DETECT_DISTRIBUTION_SCRIPT="$REPO_UTILS_DIR/detect-distribution.sh"
+MODULE_FUNCTIONS_SCRIPT="$REPO_UTILS_DIR/module-functions.sh"
 
 # "shellcheck" directives are to pacify the shellcheck linter.
 
-# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/os-release.sh
-source $OS_RELEASE_SCRIPT
-# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/utils.sh
-source $UTILS_SCRIPT
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/detect-distribution.sh
+source $DETECT_DISTRIBUTION_SCRIPT
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/module-functions.sh
+source $MODULE_FUNCTIONS_SCRIPT
 
 ##############
 # Step 2 - Install relevant packages
