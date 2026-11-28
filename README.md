@@ -4,6 +4,12 @@ Scripts to configure Ubuntu cloud instances with known packages and utilities pr
 
 Where possible scripts are idempotent.
 
+## Module layout
+
+Module scripts live at: `module/<feature>/<distribution>/v<version>-<action>.sh`:
+- Actions currently include: `install`, and `configure`.
+- For example: `module/docker/ubuntu/v24.04-install.sh` installs Docker on Ubuntu 24.04. 
+
 ## Ubuntu Version Reference
 
 See:
