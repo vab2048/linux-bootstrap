@@ -38,7 +38,7 @@ This bootstrap has been tested end-to-end on AWS on the following Ubuntu version
 Scripts in this repo usually start with: 
 ```bash
 #!/usr/bin/env bash
-set -euxo pipefail
+set -euo pipefail
 ```
 See:
 - https://gist.github.com/akrasic/380bda362e0420be08709152c91ca1f9 for a good write up of the meaning of the commands.
@@ -54,19 +54,19 @@ This is for a number of reasons:
 2. `set -euo pipefail`
    - This enables strict mode for safer scripts.
    - `-e` - exit on error
-    - If any command fails, the script exits immediately - rather than trying to continue the rest of the script (which is the default behaviour)
+    - Exits on an unhandled command failure. Bash exempts some contexts, including commands used as `if` conditions and parts of `&&` or `||` lists.
    - `-u` - error on unset variables
       - Referencing an undefined variable becomes an error.
          - This prevents subtle bugs. 
       - E.G. `echo "$USERNAME"` 
          - without `-u`: "" i.e. echo an empty string 
          - with `-u`: bash: USERNAME: unbound variable
-   - `-x` -  print the command being executed (for debugging this is useful).
-   - `-o pipefail` - if you have a pipeline e.g. `curl http://www.example.com | grep foo` then the error code in the first part of the pipline is what is returned and the rest of the pipeline does not run. 
+   - Optional `-x` prints commands for debugging. `init.sh` omits it to avoid duplicate output from sourced scripts.
+   - `-o pipefail` makes a pipeline return the status of its rightmost failing command, or zero when all commands succeed. It does not prevent other pipeline commands from running.
 
 # Usage
 
-## Lightsail
+## AWS Ubuntu instance
 
 Use the following script to configure the Ubuntu instance (assumes AWS):
 
@@ -81,7 +81,7 @@ sudo apt-get install -y git
 # - You need a public ipv4 address to clone from github. Currently (as of Mar 2026) ipv6 only is not supported.
 # - This will clone into /opt/vab2048/linux-bootstrap with root as the owner.
 sudo mkdir -p /opt/vab2048
-sudo git clone https://github.com/vab2048/ubuntu-bootstrap.git /opt/vab2048/linux-bootstrap
+sudo git clone https://github.com/vab2048/linux-bootstrap.git /opt/vab2048/linux-bootstrap
 
 # Change user:group ownership of cloned repo to $USER (on cloud this would be the 'ubuntu' user/group), so we don't
 # need to keep adding sudo 
