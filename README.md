@@ -4,6 +4,18 @@ Scripts to configure Ubuntu cloud instances with known packages and utilities pr
 
 Where possible scripts are idempotent.
 
+## Script layout
+
+`bin/init.sh` is the executable entry point. The sourced helper scripts in
+`bin/utils/` detect the distribution, define shared functions, and run the
+installation and configuration sequences.
+
+## Module layout
+
+Module scripts live at: `module/<feature>/<distribution>/v<version>-<action>.sh`:
+- Actions currently include: `install`, and `configure`.
+- For example: `module/docker/ubuntu/v24.04-install.sh` installs Docker on Ubuntu 24.04. 
+
 ## Ubuntu Version Reference
 
 See:
@@ -26,7 +38,7 @@ This bootstrap has been tested end-to-end on AWS on the following Ubuntu version
 Scripts in this repo usually start with: 
 ```bash
 #!/usr/bin/env bash
-set -euxo pipefail
+set -euo pipefail
 ```
 See:
 - https://gist.github.com/akrasic/380bda362e0420be08709152c91ca1f9 for a good write up of the meaning of the commands.
@@ -42,19 +54,19 @@ This is for a number of reasons:
 2. `set -euo pipefail`
    - This enables strict mode for safer scripts.
    - `-e` - exit on error
-    - If any command fails, the script exits immediately - rather than trying to continue the rest of the script (which is the default behaviour)
+    - Exits on an unhandled command failure. Bash exempts some contexts, including commands used as `if` conditions and parts of `&&` or `||` lists.
    - `-u` - error on unset variables
       - Referencing an undefined variable becomes an error.
          - This prevents subtle bugs. 
       - E.G. `echo "$USERNAME"` 
          - without `-u`: "" i.e. echo an empty string 
          - with `-u`: bash: USERNAME: unbound variable
-   - `-x` -  print the command being executed (for debugging this is useful).
-   - `-o pipefail` - if you have a pipeline e.g. `curl http://www.example.com | grep foo` then the error code in the first part of the pipline is what is returned and the rest of the pipeline does not run. 
+   - Optional `-x` prints commands for debugging. `init.sh` omits it to avoid duplicate output from sourced scripts.
+   - `-o pipefail` makes a pipeline return the status of its rightmost failing command, or zero when all commands succeed. It does not prevent other pipeline commands from running.
 
 # Usage
 
-## Lightsail
+## AWS Ubuntu instance
 
 Use the following script to configure the Ubuntu instance (assumes AWS):
 
@@ -67,14 +79,15 @@ sudo apt-get install -y git
 
 # Clone the bootstrap repo. Notes: 
 # - You need a public ipv4 address to clone from github. Currently (as of Mar 2026) ipv6 only is not supported.
-# - This will clone into /opt/ubuntu-bootstrap with owner bring root 
-sudo git clone https://github.com/vab2048/ubuntu-bootstrap.git /opt/ubuntu-bootstrap
+# - This will clone into /opt/vab2048/linux-bootstrap with root as the owner.
+sudo mkdir -p /opt/vab2048
+sudo git clone https://github.com/vab2048/linux-bootstrap.git /opt/vab2048/linux-bootstrap
 
 # Change user:group ownership of cloned repo to $USER (on cloud this would be the 'ubuntu' user/group), so we don't
 # need to keep adding sudo 
-sudo chown -R $USER:$USER /opt/ubuntu-bootstrap
+sudo chown -R $USER:$USER /opt/vab2048/linux-bootstrap
 
-cd /opt/ubuntu-bootstrap
+cd /opt/vab2048/linux-bootstrap
 
 # (OPTIONAL) Move to desired branch/tag
 # git checkout feature/script-dev
