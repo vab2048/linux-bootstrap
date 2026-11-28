@@ -4,6 +4,12 @@ Scripts to configure Ubuntu cloud instances with known packages and utilities pr
 
 Where possible scripts are idempotent.
 
+## Script layout
+
+`bin/init.sh` is the executable entry point. The sourced helper scripts in
+`bin/utils/` detect the distribution, define shared functions, and run the
+installation and configuration sequences.
+
 ## Module layout
 
 Module scripts live at: `module/<feature>/<distribution>/v<version>-<action>.sh`:

@@ -16,29 +16,30 @@ set -euo pipefail
 #
 # Where we expect this repo to be cloned to.
 # Module scripts run in child Bash processes. Export REPO_ROOT so compatibility
-# wrappers can locate bin/utils.sh and delegate through run_module_script.
+# wrappers can locate bin/utils/utils.sh and delegate through run_module_script.
 export REPO_ROOT=/opt/ubuntu-bootstrap
 REPO_BIN_DIR="$REPO_ROOT/bin"
-PACKAGE_INSTALL_SCRIPT="$REPO_BIN_DIR/package-install.sh"
-PACKAGE_CONFIGURE_SCRIPT="$REPO_BIN_DIR/package-configure.sh"
-OS_RELEASE_SCRIPT="$REPO_BIN_DIR/os-release.sh"
-UTILS_SCRIPT="$REPO_BIN_DIR/utils.sh"
+REPO_UTILS_DIR="$REPO_BIN_DIR/utils"
+PACKAGE_INSTALL_SCRIPT="$REPO_UTILS_DIR/package-install.sh"
+PACKAGE_CONFIGURE_SCRIPT="$REPO_UTILS_DIR/package-configure.sh"
+OS_RELEASE_SCRIPT="$REPO_UTILS_DIR/os-release.sh"
+UTILS_SCRIPT="$REPO_UTILS_DIR/utils.sh"
 
 # "shellcheck" directives are to pacify the shellcheck linter.
 
-# shellcheck source=/opt/ubuntu-bootstrap/bin/os-release.sh
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/os-release.sh
 source $OS_RELEASE_SCRIPT
-# shellcheck source=/opt/ubuntu-bootstrap/bin/utils.sh
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/utils.sh
 source $UTILS_SCRIPT
 
 ##############
 # Step 2 - Install relevant packages
 
-# shellcheck source=/opt/ubuntu-bootstrap/bin/package-install.sh
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/package-install.sh
 source $PACKAGE_INSTALL_SCRIPT
 
 ##############
 # Step 3 - Configure the machine
 
-# shellcheck source=/opt/ubuntu-bootstrap/bin/package-configure.sh
+# shellcheck source=/opt/ubuntu-bootstrap/bin/utils/package-configure.sh
 source $PACKAGE_CONFIGURE_SCRIPT

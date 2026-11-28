@@ -3,8 +3,8 @@
 # - $DISTRO_ID must be set (to the detected distribution ID)
 # Both variables must be exported so module scripts can inherit them.
 # Fail immediately if either value is unset or empty.
-: "${REPO_ROOT:?REPO_ROOT must be set before sourcing bin/utils.sh}"
-: "${DISTRO_ID:?DISTRO_ID must be set before sourcing bin/utils.sh}"
+: "${REPO_ROOT:?REPO_ROOT must be set before sourcing bin/utils/utils.sh}"
+: "${DISTRO_ID:?DISTRO_ID must be set before sourcing bin/utils/utils.sh}"
 
 ########
 # Runs a module's installation or configuration script for the detected distribution.
