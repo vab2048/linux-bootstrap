@@ -1,14 +1,19 @@
-# Ubuntu Bootstrap
+# Linux Bootstrap
 
-Scripts to configure Ubuntu cloud instances with known packages and utilities present. 
-
+Scripts to configure Linux cloud instances with common, known packages and utilities.
 Where possible scripts are idempotent.
+
+Username defaults for cloud images on AWS:
+| Distribution | Default Username |
+|--------------|------------------|
+| Ubuntu       | ubuntu           |
+| Debian       | admin            |
 
 ## Script layout
 
-`bin/init.sh` is the executable entry point. The sourced helper scripts in
-`bin/utils/` detect the distribution, define shared functions, and run the
-installation and configuration sequences.
+`bin/init.sh` is the executable entry point and contains our `main` function.
+The sourced helper scripts in `bin/utils/` provide distribution detection and
+shared module functions.
 
 ## Module layout
 
@@ -29,9 +34,15 @@ LTS Version Table:
 | 24.04 LTS | Noble     | 2024-04-25   | 2029-05-31    |
 | 26.04 LTS | Resolute  | 2026-04-23   | 2031-05-29    |
 
-This bootstrap has been tested end-to-end on AWS on the following Ubuntu versions:
-- v24.04 LTS (Noble)
-- v26.04 LTS (Resolute).
+## Deployment verification
+
+Our init.sh script was verified as working with the following tests: 
+
+| Distro | Version                | Commit    | Test date  | Location | Status |
+|--------|------------------------|-----------|------------|----------|--------|
+| Debian | 13.8 (Trixie)          | `472d727` | 2026-11-29 | AWS EC2  | Passed |
+| Ubuntu | 24.04.5 LTS (Noble)    | `472d727` | 2026-11-29 | AWS EC2  | Passed |
+| Ubuntu | 26.04.1 LTS (Resolute) | `472d727` | 2026-11-29 | AWS EC2  | Passed |
 
 ## Script Shebang and Preamble
 
@@ -66,9 +77,9 @@ This is for a number of reasons:
 
 # Usage
 
-## AWS Ubuntu instance
+## AWS Ubuntu or Debian instance
 
-Use the following script to configure the Ubuntu instance (assumes AWS):
+Use the following script to configure an Ubuntu or Debian 13 instance (assumes AWS):
 
 ```sh
 echo "Running as user '$USER'"
@@ -83,7 +94,7 @@ sudo apt-get install -y git
 sudo mkdir -p /opt/vab2048
 sudo git clone https://github.com/vab2048/linux-bootstrap.git /opt/vab2048/linux-bootstrap
 
-# Change user:group ownership of cloned repo to $USER (on cloud this would be the 'ubuntu' user/group), so we don't
+# Change ownership to $USER ('ubuntu' on Ubuntu EC2 or 'admin' on Debian EC2), so we don't
 # need to keep adding sudo 
 sudo chown -R $USER:$USER /opt/vab2048/linux-bootstrap
 
@@ -91,7 +102,7 @@ cd /opt/vab2048/linux-bootstrap
 
 # (OPTIONAL) Move to desired branch/tag
 # git checkout feature/script-dev
-git checkout v0.0.1
+git checkout v0.0.3
 
 # Execute our "init" script.
 chmod u+x bin/init.sh
