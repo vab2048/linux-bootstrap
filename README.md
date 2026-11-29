@@ -1,8 +1,13 @@
-# Ubuntu Bootstrap
+# Linux Bootstrap
 
-Scripts to configure Ubuntu cloud instances with known packages and utilities present. 
+Scripts to configure Ubuntu and Debian cloud instances with known packages and utilities present.
 
 Where possible scripts are idempotent.
+
+Debian 13 (Trixie) module scripts are available; cloud deployment verification is pending.
+Other Debian releases are rejected before package installation. Debian scripts are
+independent of Ubuntu scripts; only module-level upstream assets are shared.
+The official Debian EC2 image uses the SSH account `admin` rather than `ubuntu`.
 
 ## Script layout
 
@@ -68,7 +73,7 @@ This is for a number of reasons:
 
 ## AWS Ubuntu instance
 
-Use the following script to configure the Ubuntu instance (assumes AWS):
+Use the following script to configure an Ubuntu or Debian 13 instance (assumes AWS):
 
 ```sh
 echo "Running as user '$USER'"
@@ -83,15 +88,14 @@ sudo apt-get install -y git
 sudo mkdir -p /opt/vab2048
 sudo git clone https://github.com/vab2048/linux-bootstrap.git /opt/vab2048/linux-bootstrap
 
-# Change user:group ownership of cloned repo to $USER (on cloud this would be the 'ubuntu' user/group), so we don't
+# Change ownership to $USER ('ubuntu' on Ubuntu EC2 or 'admin' on Debian EC2), so we don't
 # need to keep adding sudo 
 sudo chown -R $USER:$USER /opt/vab2048/linux-bootstrap
 
 cd /opt/vab2048/linux-bootstrap
 
-# (OPTIONAL) Move to desired branch/tag
-# git checkout feature/script-dev
-git checkout v0.0.1
+# Select the branch containing Debian 13 support (after it has been pushed).
+git checkout feature/debian-support
 
 # Execute our "init" script.
 chmod u+x bin/init.sh
