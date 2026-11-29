@@ -6,9 +6,9 @@ Where possible scripts are idempotent.
 
 ## Script layout
 
-`bin/init.sh` is the executable entry point. The sourced helper scripts in
-`bin/utils/` detect the distribution, define shared functions, and run the
-installation and configuration sequences.
+`bin/init.sh` is the executable entry point and contains our `main` function.
+The sourced helper scripts in `bin/utils/` provide distribution detection and
+shared module functions.
 
 ## Module layout
 
