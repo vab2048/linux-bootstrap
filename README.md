@@ -1,13 +1,13 @@
 # Linux Bootstrap
 
-Scripts to configure Ubuntu and Debian cloud instances with known packages and utilities present.
-
+Scripts to configure Linux cloud instances with common, known packages and utilities.
 Where possible scripts are idempotent.
 
-Debian 13 (Trixie) module scripts are available; cloud deployment verification is pending.
-Other Debian releases are rejected before package installation. Debian scripts are
-independent of Ubuntu scripts; only module-level upstream assets are shared.
-The official Debian EC2 image uses the SSH account `admin` rather than `ubuntu`.
+Username defaults for cloud images on AWS:
+| Distribution | Default Username |
+|--------------|------------------|
+| Ubuntu       | ubuntu           |
+| Debian       | admin            |
 
 ## Script layout
 
@@ -34,9 +34,15 @@ LTS Version Table:
 | 24.04 LTS | Noble     | 2024-04-25   | 2029-05-31    |
 | 26.04 LTS | Resolute  | 2026-04-23   | 2031-05-29    |
 
-This bootstrap has been tested end-to-end on AWS on the following Ubuntu versions:
-- v24.04 LTS (Noble)
-- v26.04 LTS (Resolute).
+## Deployment verification
+
+Our init.sh script was verified as working with the following tests: 
+
+| Distro | Version                | Commit    | Test date  | Location | Status |
+|--------|------------------------|-----------|------------|----------|--------|
+| Debian | 13.8 (Trixie)          | `472d727` | 2026-11-29 | AWS EC2  | Passed |
+| Ubuntu | 24.04.5 LTS (Noble)    | `472d727` | 2026-11-29 | AWS EC2  | Passed |
+| Ubuntu | 26.04.1 LTS (Resolute) | `472d727` | 2026-11-29 | AWS EC2  | Passed |
 
 ## Script Shebang and Preamble
 
@@ -71,7 +77,7 @@ This is for a number of reasons:
 
 # Usage
 
-## AWS Ubuntu instance
+## AWS Ubuntu or Debian instance
 
 Use the following script to configure an Ubuntu or Debian 13 instance (assumes AWS):
 
@@ -94,8 +100,9 @@ sudo chown -R $USER:$USER /opt/vab2048/linux-bootstrap
 
 cd /opt/vab2048/linux-bootstrap
 
-# Select the branch containing Debian 13 support (after it has been pushed).
-git checkout feature/debian-support
+# (OPTIONAL) Move to desired branch/tag
+# git checkout feature/script-dev
+git checkout v0.0.3
 
 # Execute our "init" script.
 chmod u+x bin/init.sh
