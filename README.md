@@ -105,7 +105,8 @@ cd /opt/vab2048/linux-bootstrap
 
 # (OPTIONAL) Move to desired branch/tag
 # git checkout feature/script-dev
-git checkout v0.0.3
+# git checkout v0.0.3
+git checkout stable
 
 # Execute our "init" script.
 chmod u+x bin/init.sh
