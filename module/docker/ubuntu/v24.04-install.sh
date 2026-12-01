@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 #######################################################################################################################
 # Install `docker` and `docker compose`
 # - IDEMPOTENT:

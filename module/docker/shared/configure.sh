@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 # Shared Docker configuration for distribution-specific configuration scripts.
 # Defines functions that create the Docker group and grant the invoking user membership.
 # Source this file, then call `configure_docker` to apply the configuration.

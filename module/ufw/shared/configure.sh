@@ -1,5 +1,3 @@
-#!/usr/bin/env bash
-
 # Shared UFW configuration for distribution-specific configuration scripts.
 # Defines functions that reset the firewall and apply the deployment's baseline rules.
 # Source this file, then call `configure_ufw` to apply the configuration.
