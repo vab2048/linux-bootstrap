@@ -46,11 +46,14 @@ Our init.sh script was verified as working with the following tests:
 
 ## Script Shebang and Preamble
 
-Scripts in this repo usually start with: 
+Executable scripts, including versioned module scripts, start with:
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 ```
+Sourced helpers in `bin/utils/` and module `shared/` directories omit the shebang and
+strict-mode settings; they use their caller's shell and options.
+
 See:
 - https://gist.github.com/akrasic/380bda362e0420be08709152c91ca1f9 for a good write up of the meaning of the commands.
 - https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html - official documentation on set
