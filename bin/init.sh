@@ -13,12 +13,19 @@ initialize() {
     DETECT_DISTRIBUTION_SCRIPT="$REPO_UTILS_DIR/detect-distribution.sh"
     MODULE_FUNCTIONS_SCRIPT="$REPO_UTILS_DIR/module-functions.sh"
 
-    # shellcheck source=/opt/vab2048/linux-bootstrap/bin/utils/detect-distribution.sh
     source "$DETECT_DISTRIBUTION_SCRIPT"
     detect_distribution
 
-    # shellcheck source=/opt/vab2048/linux-bootstrap/bin/utils/module-functions.sh
     source "$MODULE_FUNCTIONS_SCRIPT"
+}
+
+# Performs initialization steps specific to the detected Linux distribution.
+initialize_specific_distribution() {
+    case "$DISTRO_ID" in
+        debian)
+            source "$REPO_ROOT/distro/debian/initialize.sh"
+            ;;
+    esac
 }
 
 install_packages() {
@@ -66,11 +73,14 @@ configure_packages() {
     banner "ufw configuration complete"
 }
 
-# Configures the machine in three phases:
+# Configures the machine in the following steps:
 #
 # Step 1: Initialize the deployment.
 # Establishes repository paths, detects and validates the Linux distribution,
 # and loads shared module functions.
+#
+# Step 1a: Perform distribution-specific initialization.
+# Applies initialization settings for the detected Linux distribution.
 #
 # Step 2: Install packages.
 # Refreshes package indexes and installs utilities, Emacs, Docker, Tailscale
@@ -84,6 +94,9 @@ configure_packages() {
 main() {
     # Step 1: Initialize the deployment.
     initialize
+
+    # Step 1a: Perform distribution-specific initialization.
+    initialize_specific_distribution
 
     # Step 2: Install packages.
     install_packages
