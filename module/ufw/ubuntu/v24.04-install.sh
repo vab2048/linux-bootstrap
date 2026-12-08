@@ -7,4 +7,4 @@ set -euo pipefail
 # - "ubuntu-minimal" probably does not ship it.
 #######################################################################################################################
 
-sudo apt-get install -y ufw
+apt-get install -y ufw

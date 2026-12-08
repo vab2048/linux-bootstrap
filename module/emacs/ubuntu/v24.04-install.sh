@@ -34,7 +34,7 @@ set -euo pipefail
 #  - The minus indicates to apt to NOT install this dependency (mailutils).
 
 # Option 2: Install with all recommended packages EXCEPT mailutils
-sudo apt-get install -y emacs-nox mailutils-
+apt-get install -y emacs-nox mailutils-
 
 
 

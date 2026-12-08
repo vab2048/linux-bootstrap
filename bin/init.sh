@@ -33,7 +33,7 @@ install_packages() {
 
     # Update all package repositories before doing anything else
     banner "apt-get update"
-    sudo apt-get update
+    apt-get update
 
     # Install each....
 
@@ -92,6 +92,12 @@ configure_packages() {
 # Runs the phases in order. An unhandled failure stops execution before
 # subsequent phases begin.
 main() {
+    # This script must be run as root, fail if not.
+    if (( EUID != 0 )); then
+        echo "Run this script as root: sudo ./bin/init.sh" >&2
+        exit 1
+    fi
+
     # Step 1: Initialize the deployment.
     initialize
 

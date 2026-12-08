@@ -22,7 +22,7 @@ set -euo pipefail
 # CLI is pretty stable now in Docker regardless of which repository we pull from.
 
 # Install docker from the Ubuntu packages and enable it as a service.
-sudo apt-get install -y docker.io
+apt-get install -y docker.io
 sudo systemctl enable --now docker
 
 ########
@@ -33,4 +33,4 @@ sudo systemctl enable --now docker
 #
 #     This is opposed to v1 which was a python binary that was invoked directly and
 #     not through the docker cli i.e. `docker-compose.
-sudo apt-get install -y docker-compose-v2
+apt-get install -y docker-compose-v2
