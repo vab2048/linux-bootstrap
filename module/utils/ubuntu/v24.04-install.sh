@@ -2,4 +2,4 @@
 set -euo pipefail
 
 # Install common command-line utilities
-sudo apt-get install -y curl wget git tree htop zip unzip ncdu jq just
+apt-get install -y curl wget git tree htop zip unzip ncdu jq just
